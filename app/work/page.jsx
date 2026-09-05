@@ -6,13 +6,33 @@ import {Swiper, SwiperSlide} from 'swiper/react'
 import 'swiper/css'
 import {BsArrowUpRight, BsGithub} from 'react-icons/bs'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
-import Link from "next/link"
+import Link from "next/link "
 import Image from "next/image"
 import WorkSliderBtns from "@/components/WorkSliderBtns"
 
 const projects = [
   {
     num: '01',
+    category: 'fullstack',
+    title: 'NAVRADEMY',
+    description: [
+      'Designed and developed a full-stack e-learning platform for Navrademy, enabling users to discover courses, create accounts, register for programs, and access learning opportunities through a responsive web interface.',
+      'Built the front-end using Next.js, React.js, TypeScript, and Tailwind CSS, implementing responsive pages for course discovery, course details, events, registration, and other platform features.',
+      'Implemented user authentication and registration flows, with backend data management for users, courses, registrations, payments, events, affiliates, and coupon codes.',
+      'Integrated Paystack to facilitate secure online course payments and developed payment-related workflows for processing and tracking transactions.',
+      "Developed administrative functionality for managing courses, users, registrations, payments, events, affiliates, and promotional/coupon data through the platform's admin side.",
+      "Integrated Firebase/Firestore for data storage and application functionality, alongside APIs for communication between the client and backend services.",
+      "Built event registration functionality, allowing users to discover and register for Navrademy programs and virtual events.",
+      "Implemented email and authentication-related workflows to support user registration, platform communication, and transaction processes.",
+      "Handled deployment, configuration, debugging, maintenance, and ongoing feature improvements based on business and stakeholder requirements."
+    ],
+    stack: [{name: 'Next.JS'}, {name: 'ReactJS'}, {name: 'Typescript'}, {name: 'Javascript'}, {name: 'Tailwind CSS'}, {name: 'Firebase'}, {name: "Firestore"}, {name: 'NodeJS'}, {name: "Rest APIs"}, {name: 'Paystack'}, {name: "Git"}, {name: "Vercel"}],
+    image: '/RetailAuto.webp',
+    live: 'https://navrademy.com/',
+    github: 'https://github.com/sarahib37/navrademy'
+  },
+  {
+    num: '02',
     category: 'frontend',
     title: 'RETAIL AUTO (Personal Project)',
     description: [
@@ -28,7 +48,7 @@ const projects = [
     github: 'https://github.com/sarahib37/'
   },
   {
-    num: '02',
+    num: '03',
     category: 'frontend',
     title: 'CELESTIA REPLICATE (Personal Project)',
     description: [
@@ -42,7 +62,7 @@ const projects = [
     github: 'https://github.com/sarahib37/celestia'
   },
   {
-    num: '03',  
+    num: '4',  
     category: 'fullstack',
     title: 'HCLERALD (Personal Project)',
     description: [
