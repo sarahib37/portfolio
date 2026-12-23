@@ -2,169 +2,246 @@
 
 import { motion } from "framer-motion"
 import { useState } from "react"
-import {Swiper, SwiperSlide} from 'swiper/react'
-import 'swiper/css'
-import {BsArrowUpRight, BsGithub} from 'react-icons/bs'
+import { Swiper, SwiperSlide } from "swiper/react"
+import "swiper/css"
+
+import { BsArrowUpRight, BsGithub } from "react-icons/bs"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
-import Link from "next/link "
 import Image from "next/image"
 import WorkSliderBtns from "@/components/WorkSliderBtns"
+import { projects } from "@/lib/utils"
 
-const projects = [
-  {
-    num: '01',
-    category: 'fullstack',
-    title: 'NAVRADEMY',
-    description: [
-      'Designed and developed a full-stack e-learning platform for Navrademy, enabling users to discover courses, create accounts, register for programs, and access learning opportunities through a responsive web interface.',
-      'Built the front-end using Next.js, React.js, TypeScript, and Tailwind CSS, implementing responsive pages for course discovery, course details, events, registration, and other platform features.',
-      'Implemented user authentication and registration flows, with backend data management for users, courses, registrations, payments, events, affiliates, and coupon codes.',
-      'Integrated Paystack to facilitate secure online course payments and developed payment-related workflows for processing and tracking transactions.',
-      "Developed administrative functionality for managing courses, users, registrations, payments, events, affiliates, and promotional/coupon data through the platform's admin side.",
-      "Integrated Firebase/Firestore for data storage and application functionality, alongside APIs for communication between the client and backend services.",
-      "Built event registration functionality, allowing users to discover and register for Navrademy programs and virtual events.",
-      "Implemented email and authentication-related workflows to support user registration, platform communication, and transaction processes.",
-      "Handled deployment, configuration, debugging, maintenance, and ongoing feature improvements based on business and stakeholder requirements."
-    ],
-    stack: [{name: 'Next.JS'}, {name: 'ReactJS'}, {name: 'Typescript'}, {name: 'Javascript'}, {name: 'Tailwind CSS'}, {name: 'Firebase'}, {name: "Firestore"}, {name: 'NodeJS'}, {name: "Rest APIs"}, {name: 'Paystack'}, {name: "Git"}, {name: "Vercel"}],
-    image: '/RetailAuto.webp',
-    live: 'https://navrademy.com/',
-    github: 'https://github.com/sarahib37/navrademy'
-  },
-  {
-    num: '02',
-    category: 'frontend',
-    title: 'RETAIL AUTO (Personal Project)',
-    description: [
-      'Developed a React web application enabling user account creation, secure login, and browsing of available car listings.',
-      'Implemented user registration and authentication to allow users to manage personalized sessions and profiles.',
-      'Integrated a third-party vehicle API to fetch up-to date car listings, enable dynamic search and filtering of vehicles',
-      'Built wishlist functionality allowing users to add or remove vehicles from a favourites list, managing application state to persist user selections.',
-      'Applied responsive design principles and modern HTML/CSS practices to ensure the interface is functional and visually appealing on all devices.'
-    ],
-    stack: [{name: 'Html 5'}, {name: 'Css 3'}, {name: 'Javascript'}, {name: 'ReactJS'}],
-    image: '/RetailAuto.webp',
-    live: 'https://retailauto-239a0.web.app/',
-    github: 'https://github.com/sarahib37/'
-  },
-  {
-    num: '03',
-    category: 'frontend',
-    title: 'CELESTIA REPLICATE (Personal Project)',
-    description: [
-      "Recreated 10 key pages from Celestia's official website with pixel-perfect accuracy using React, faithfully replicating the original design and layout.",
-      "Ensured full responsiveness and cross-browser compatibility by adapting layouts for various screen sies using modern CSS techniques.",
-      "Incorporated interactive elements and navigation features to mirror the original site's user experience, ensuring smooth transitions and intuitive usability."
-    ],
-    stack: [{name: 'Html 5'}, {name: 'Css 3'}, {name: 'Javascript'}, {name: 'React'}],
-    image: '/Celestia.webp',
-    live: 'https://celestia-ags2.onrender.com/',
-    github: 'https://github.com/sarahib37/celestia'
-  },
-  {
-    num: '4',  
-    category: 'fullstack',
-    title: 'HCLERALD (Personal Project)',
-    description: [
-      "Developed a full-stack e-commerce platform enabling users to register accounts and generate custom product quotes from predefined categories.",
-      "Implemented front-end components using React and Tailwind CSS to create an intuitive interface for browsing products and submitting quote requests.",
-      "Created a Node.js/Express back-end with a RESTful API to handle quote submissions, process pricing logic, and manage user data securely.",
-      "Integrated an admin dashboard for reviewing and approving quotes, facilitating a workflow that returns finalized pricing to customers."
-    ],
-    stack: [{name: 'Html 5'}, {name: 'Css 3'}, {name: 'Javascript'}, {name: 'ReactJS'}, {name: 'ExpressJS'}, {name: 'NodeJS'}, {name: 'Tailwind.css'}],
-    image: '/HCLERALD.webp',
-    live: 'https://hclerald-flnf.vercel.app/',
-    github: 'https://github.com/sarahib37/HCLERALD'
-  },
+const categories = [
+  { label: "All Projects", value: "all" },
+  { label: "WordPress", value: "wordpress" },
+  { label: "Frontend", value: "frontend" },
+  { label: "Full-Stack", value: "fullstack" },
+  { label: "AI & Machine Learning", value: "ai-ml" },
 ]
 
+const categoryLabels = {
+  "ai-ml": "AI & Machine Learning",
+  fullstack: "Full-Stack Development",
+  wordpress: "WordPress Development",
+  frontend: "Frontend Development",
+}
+
 const Work = () => {
-  const [project, setProject] = useState(projects[0])
+  const [activeCategory, setActiveCategory] = useState("all")
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter(
+          (project) => project.category === activeCategory
+        )
+
+  const project = filteredProjects[activeIndex] || filteredProjects[0]
+
+  const handleCategoryChange = (category) => {
+    setActiveCategory(category)
+    setActiveIndex(0)
+  }
 
   const handleSlideChange = (swiper) => {
-    const currentIndex = swiper.activeIndex 
-    setProject(projects[currentIndex])
+    setActiveIndex(swiper.activeIndex)
   }
+
   return (
-    <motion.section initial={{opacity: 0}} animate={{opacity: 1, transition: {delay: 2.4, duration: 0.4, ease: "easeIn"}}} className="min-h-[80vh] h-full flex flex-col py-12 xl:px-0">
+    <motion.section
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: {
+          delay: 0.3,
+          duration: 0.4,
+          ease: "easeIn"
+        }
+      }}
+      className="min-h-[80vh] h-full flex flex-col py-12 xl:px-0"
+    >
       <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row xl:gap-[30px]">
-          <div className="w-full xl:w-[50%] xl:h-[460px] flex flex-col xl:justify-between order-2 xl:order-none">
-            <div className="flex flex-col gap-[30px] h-[50%]">
-              <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
-                {project.num}
-              </div>
-              <div>
-                <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                  {project.category} project
-                </h2>
-                <p className="text-white text-[28px] font-semibold py-5">{project.title}</p>
-                <ul>
-                  {project.description.map((desc, index) => {
-                    return <li key={index} className="text-white/60 list-disc py-3">{desc}</li>
-                  })}
-                </ul>
-                <ul className="flex gap-4">
-                  {project.stack.map((item, index) => {return(
-                    <li key={index} className="text-xs md:text-sm text-accent max-w-full break-words">
-                      {item.name} {index !== project.stack.length -1 && ","}
-                    </li>
-                  )})}
-                </ul>
-              </div>
-              
 
-              <div className="border border-white/20"></div>
+        {/* SECTION HEADER */}
+        <div className="mb-10">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            My Projects
+          </h1>
 
-              <div className="flex items-center gap-4">
-                <Link href={project.live}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:text-accent"/>
-                      </TooltipTrigger>
+          <p className="text-white/60 max-w-2xl">
+            A collection of projects showcasing my experience in
+            web development, software engineering, and machine learning.
+          </p>
+        </div>
 
-                      <TooltipContent>
-                        <p>Live project</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
+        {/* CATEGORY FILTERS */}
+        <div className="flex flex-wrap gap-3 mb-10">
+          {categories.map((category) => (
+            <button
+              key={category.value}
+              onClick={() => handleCategoryChange(category.value)}
+              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                activeCategory === category.value
+                  ? "bg-accent text-black"
+                  : "bg-white/5 text-white hover:bg-white/10"
+              }`}
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
 
-                <Link href={project.github}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent"/>
-                      </TooltipTrigger>
+        {/* PROJECT CONTENT */}
+        {project && (
+          <div className="flex flex-col xl:flex-row xl:gap-[30px]">
 
-                      <TooltipContent>
-                        <p>Github repository</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
+            {/* PROJECT DETAILS */}
+            <div className="w-full xl:w-[50%] flex flex-col order-2 xl:order-none">
+
+              <div className="flex flex-col gap-6">
+
+                {/* PROJECT NUMBER */}
+                <div className="text-7xl md:text-8xl leading-none font-extrabold text-transparent text-outline">
+                  {project.num}
+                </div>
+
+                {/* PROJECT CATEGORY */}
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold leading-tight text-white">
+                    {categoryLabels[project.category]}
+                  </h2>
+
+                  <p className="text-white text-2xl md:text-[28px] font-semibold py-5">
+                    {project.title}
+                  </p>
+
+                  {/* PROJECT DESCRIPTION */}
+                  <ul className="space-y-3">
+                    {project.description.map((desc, index) => (
+                      <li
+                        key={index}
+                        className="text-white/60 list-disc ml-5 leading-relaxed"
+                      >
+                        {desc}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* TECHNOLOGIES */}
+                  <div className="flex flex-wrap gap-2 mt-8">
+                    {project.stack.map((item, index) => (
+                      <span
+                        key={index}
+                        className="text-xs md:text-sm text-accent bg-white/5 px-3 py-2 rounded-md"
+                      >
+                        {item.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* DIVIDER */}
+                <div className="border border-white/20"></div>
+
+                {/* PROJECT LINKS */}
+                <TooltipProvider delayDuration={100}>
+                  <div className="flex items-center gap-4">
+
+                    {project.live && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View live project"
+                            className="w-[60px] h-[60px] rounded-full bg-white/5 flex justify-center items-center group hover:bg-accent transition-all"
+                          >
+                            <BsArrowUpRight className="text-white text-2xl group-hover:text-black" />
+                          </a>
+                        </TooltipTrigger>
+
+                        <TooltipContent>
+                          <p>Live project</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+
+                    {project.github && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View GitHub repository"
+                            className="w-[60px] h-[60px] rounded-full bg-white/5 flex justify-center items-center group hover:bg-accent transition-all"
+                          >
+                            <BsGithub className="text-white text-2xl group-hover:text-black" />
+                          </a>
+                        </TooltipTrigger>
+
+                        <TooltipContent>
+                          <p>GitHub repository</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+
+                  </div>
+                </TooltipProvider>
+
               </div>
             </div>
-          </div>
-          
-          <div className="w-full flex self-center h-full xl:w-[50%]">
-            <Swiper spaceBetween={30} slidesPerView={1} className="xl:h-[full] mb-12" onSlideChange={handleSlideChange}>
-              {projects.map((project, index) => {return(
-                <SwiperSlide key={index} className="w-full">
-                  <div className="h-[full] relative group flex justify-center items-center bg-transparent">
-                    <div className="absolute top-0 bottom-0 w-full h-full bg-black/10 z-10"></div>
-                    <div className="relative w-full h-full">
-                      <Image src={project.image} width={800} height={8000} className="object-cover h-full rounded-lg" alt=""/>
-                    </div>
-                  </div>
-                </SwiperSlide>
-              )})}
 
-              <WorkSliderBtns containerStyles='flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none' btnStyles='bg-black hover:bg-accent-hover text-white text-[22px] w-[44px] h-[44px] flex justify-center items-center rounded-[50%] transition-all'/>
-            </Swiper>
+            {/* PROJECT IMAGE SLIDER */}
+            <div className="w-full xl:w-[50%] flex self-center h-full mt-10 xl:mt-0">
+
+              <Swiper
+                key={activeCategory}
+                spaceBetween={30}
+                slidesPerView={1}
+                className="w-full h-[350px] md:h-[450px] xl:h-[500px] mb-12"
+                onSlideChange={handleSlideChange}
+              >
+
+                {filteredProjects.map((project, index) => (
+                  <SwiperSlide key={project.title} className="w-full h-full">
+
+                    <div className="h-full relative group flex justify-center items-center bg-transparent overflow-hidden rounded-lg">
+
+                      <div className="absolute inset-0 bg-black/10 z-10"></div>
+
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={project.image}
+                          width={800}
+                          height={600}
+                          className="object-cover w-full h-full rounded-lg"
+                          alt={`${project.title} project screenshot`}
+                          priority={index === 0}
+                        />
+                      </div>
+
+                    </div>
+
+                  </SwiperSlide>
+                ))}
+
+                {filteredProjects.length > 1 && (
+                  <WorkSliderBtns
+                    containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none"
+                    btnStyles="bg-black hover:bg-accent-hover text-white text-[22px] w-[44px] h-[44px] flex justify-center items-center rounded-[50%] transition-all"
+                  />
+                )}
+
+              </Swiper>
+
+            </div>
+
           </div>
-        </div>
+        )}
+
       </div>
     </motion.section>
   )

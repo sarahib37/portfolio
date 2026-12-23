@@ -8,6 +8,7 @@ import { motion } from "framer-motion"
 import { useState } from "react"
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa"
 import emailjs from "@emailjs/browser"
+import { services } from "@/lib/utils"
 
 
 const info = [
@@ -96,16 +97,19 @@ const Contact = () => {
                 <Input type='text' name='phone' value={formData.phone} onChange={handleChange} placeholder='Phone number' />
               </div>
               <Select onValueChange={handleServiceChange} value={formData.service}>
-                <SelectTrigger className='w-full'>
-                  <SelectValue placeholder='Select a service'/>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select a service" />
                 </SelectTrigger>
+
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Select a service</SelectLabel>
-                    <SelectItem value='Web Development'>Web Development</SelectItem>
-                    <SelectItem value='UI/UX Design'>UI/UX Design</SelectItem>
-                    <SelectItem value='Fullstack Web Development'>Fullstack Web Development</SelectItem>
-                    <SelectItem value='Landing Page'>Landing Page</SelectItem>
+                    <SelectLabel>Available Services</SelectLabel>
+
+                    {services.map((service, index) => (
+                      <SelectItem key={index} value={service.title}>
+                        {service.title}
+                      </SelectItem>
+                    ))}
                   </SelectGroup>
                 </SelectContent>
               </Select>
