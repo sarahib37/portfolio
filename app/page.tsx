@@ -97,7 +97,7 @@ const Home = () => {
             <SectionHeading
               eyebrow="Selected work"
               title="Projects I've built"
-              description="A collection of projects showcasing my experience in web development, software engineering, and machine learning."
+              description="A collection of projects showcasing my experience in machine learning, software engineering, and web development."
             />
             <Reveal>
               <Button asChild variant="soft" size="pill">
