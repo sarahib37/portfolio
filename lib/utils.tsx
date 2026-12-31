@@ -45,7 +45,7 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-export const projects = [
+export const projects: Project[] = [
   // FULL-STACK PROJECTS
   {
     num: "01",
@@ -230,7 +230,8 @@ export const projects = [
     live: "https://celestia-ags2.onrender.com/",
     github: "https://github.com/sarahib37/celestia"
   },
-] satisfies Project[];
+]
+
 export const  experience = {
   icon: '',
   title: 'My experience',
