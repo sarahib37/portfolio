@@ -7,9 +7,62 @@ export function cn(...inputs) {
 }
 
 export const projects: Project[] = [
-  // FULL-STACK PROJECTS
+  // AI INTEGRATION PROJECTS
   {
     num: "01",
+    category: "ai-ml",
+    title: "CREDIT RISK PREDICTION",
+    summary: "A machine learning application that predicts the likelihood of loan repayment difficulties.",
+    description: [
+      "Developed a machine learning application for predicting the likelihood of loan repayment difficulties using the Home Credit Default Risk dataset.",
+      "Performed data preprocessing, feature engineering, missing-value handling, and categorical feature encoding to prepare the dataset for modelling.",
+      "Trained and evaluated an XGBoost classification model using ROC-AUC as the primary evaluation metric.",
+      "Achieved a ROC-AUC score of approximately 0.676 on the model evaluation.",
+      "Built a FastAPI backend to serve model predictions through REST API endpoints.",
+      "Developed a Next.js frontend to provide an interface for submitting applicant information and viewing predicted credit-risk probabilities.",
+      "Integrated the trained model and preprocessing components into the deployed application."
+    ],
+    impact: "Turns applicant information into predicted repayment-risk probabilities to support credit assessment.",
+    metric: { value: "0.676", label: "ROC-AUC", context: "Approximate model evaluation score; not an accuracy percentage." },
+    stack: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "Vercel",
+    ],
+    image: "/Credit-Risk.png",
+    live: "https://credit-risk-liart.vercel.app/",
+    github: "https://github.com/sarahib37/Credit-Risk"
+  },
+
+  {
+    num: "02",
+    category: "ai-ml",
+    title: "EMOTRACKR",
+    summary: "An emotion classification app that identifies facial expressions from an image with a trained model.",
+    description: [
+      "Developed an emotion classification application that uses a trained machine learning model to identify facial expressions from image input.",
+      "Integrated a TensorFlow-based emotion classification model into a Flask backend for model inference.",
+      "Used OpenCV and NumPy for image processing and preparation before model prediction.",
+      "Developed a frontend interface for interacting with the emotion classification functionality.",
+      "Connected the frontend and backend through HTTP API requests to process images and return prediction results.",
+      "Worked on model integration, API configuration, application deployment, and debugging."
+    ],
+    impact: "Turns image input into facial-expression predictions through an accessible web interface.",
+    stack: ["Python", "TensorFlow", "OpenCV", "NumPy", "Flask", "React", "JavaScript"],
+    image: "/EmoTrackR.png",
+    live: "https://emo-track-r.vercel.app/",
+    github: "https://github.com/sarahib37/EmoTrackR"
+  },
+
+  // FULL-STACK PROJECTS
+  {
+    num: "03",
     category: "fullstack",
     title: "NAVRADEMY",
     summary: "A full-stack e-learning platform for discovering courses, registering for programmes and paying online.",
@@ -42,7 +95,7 @@ export const projects: Project[] = [
   },
 
   {
-    num: "02",
+    num: "04",
     category: "fullstack",
     title: "NineXT",
     summary: "A courier and logistics platform with shipment management, tracking and pickup scheduling.",
@@ -66,59 +119,6 @@ export const projects: Project[] = [
     image: "/NineXT.png",
     live: "https://nine-xt.vercel.app/",
     github: "https://github.com/sarahib37/NineXT",
-  },
-
-  // AI INTEGRATION PROJECTS
-  {
-    num: "03",
-    category: "ai-ml",
-    title: "CREDIT RISK PREDICTION",
-    summary: "A machine learning application that predicts the likelihood of loan repayment difficulties.",
-    description: [
-      "Developed a machine learning application for predicting the likelihood of loan repayment difficulties using the Home Credit Default Risk dataset.",
-      "Performed data preprocessing, feature engineering, missing-value handling, and categorical feature encoding to prepare the dataset for modelling.",
-      "Trained and evaluated an XGBoost classification model using ROC-AUC as the primary evaluation metric.",
-      "Achieved a ROC-AUC score of approximately 0.676 on the model evaluation.",
-      "Built a FastAPI backend to serve model predictions through REST API endpoints.",
-      "Developed a Next.js frontend to provide an interface for submitting applicant information and viewing predicted credit-risk probabilities.",
-      "Integrated the trained model and preprocessing components into the deployed application."
-    ],
-    impact: "Turns applicant information into predicted repayment-risk probabilities to support credit assessment.",
-    metric: { value: "0.676", label: "ROC-AUC", context: "Approximate model evaluation score; not an accuracy percentage." },
-    stack: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "XGBoost",
-      "FastAPI",
-      "Next.js",
-      "TypeScript",
-      "Vercel",
-    ],
-    image: "/Credit-Risk.png",
-    live: "https://credit-risk-liart.vercel.app/",
-    github: "https://github.com/sarahib37/Credit-Risk"
-  },
-
-  {
-    num: "04",
-    category: "ai-ml",
-    title: "EMOTRACKR",
-    summary: "An emotion classification app that identifies facial expressions from an image with a trained model.",
-    description: [
-      "Developed an emotion classification application that uses a trained machine learning model to identify facial expressions from image input.",
-      "Integrated a TensorFlow-based emotion classification model into a Flask backend for model inference.",
-      "Used OpenCV and NumPy for image processing and preparation before model prediction.",
-      "Developed a frontend interface for interacting with the emotion classification functionality.",
-      "Connected the frontend and backend through HTTP API requests to process images and return prediction results.",
-      "Worked on model integration, API configuration, application deployment, and debugging."
-    ],
-    impact: "Turns image input into facial-expression predictions through an accessible web interface.",
-    stack: ["Python", "TensorFlow", "OpenCV", "NumPy", "Flask", "React", "JavaScript"],
-    image: "/EmoTrackR.png",
-    live: "https://emo-track-r.vercel.app/",
-    github: "https://github.com/sarahib37/EmoTrackR"
   },
 
   // WORDPRESS PROJECTS
@@ -204,14 +204,9 @@ export const education = {
   description: 'A summary of my academic background, including degrees, certifications, and relevant courses that have contributed to my skills and knowledge in the industry.',
   items: [
     {
-      institution: 'Niger Delta University',
-      course: 'B.Sc in Computer Science',
-      duration: '2020 - 2025'
-    },
-    {
-      institution: 'Scrimba',
-      course: 'The Frontend Developer Career Path',
-      duration: '2023 - 2024'
+      institution: 'YouTube',
+      course: 'Machine Learning with Python and Scikit-Learn',
+      duration: '2026'
     },
     {
       institution: 'Udemy',
@@ -219,10 +214,16 @@ export const education = {
       duration: '2024'
     },
     {
-      institution: 'YouTube',
-      course: 'Machine Learning with Python and Scikit-Learn',
-      duration: '2026'
+      institution: 'Scrimba',
+      course: 'The Frontend Developer Career Path',
+      duration: '2023 - 2024'
     },
+    {
+      institution: 'Niger Delta University',
+      course: 'B.Sc in Computer Science',
+      duration: '2020 - 2025'
+    },
+       
   ]
 }
 
@@ -311,7 +312,7 @@ export const profile = {
   role: "Full-Stack Developer",
   focus: "AI & Automation Engineer",
   intro:
-    "A Full-Stack Software Developer passionate about building intelligent applications and innovative digital solutions. With experience in modern web technologies, machine learning, and AI-driven development, I combine software engineering with emerging technologies to solve real-world problems and create meaningful digital experiences.",
+    "A Full-Stack Software Developer passionate about building intelligent applications and innovative digital solutions. Experienced in modern web technologies, machine learning, and AI-driven development, I combine software engineering with emerging technologies to solve real-world problems and create meaningful digital experiences.",
   portraitUrl: "/Image.png",
   cvUrl: "/SarahIgwe.pdf",
   phone: "(+234) 906 499 9489",
